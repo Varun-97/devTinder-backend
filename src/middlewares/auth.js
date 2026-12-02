@@ -11,7 +11,7 @@ const userAuth = async (req, res, next) => {
         if (!token || token === null || token === undefined) {
             throw new Error("Invalid token !!!!")
         }
-        const decodedObj = jwt.verify(token, 'varun-secret-key')
+        const decodedObj = jwt.verify(token, process.env.JWT_SECRET)
         const { _id } = decodedObj
         const user = await User.findById(_id)
         if (!user) {
